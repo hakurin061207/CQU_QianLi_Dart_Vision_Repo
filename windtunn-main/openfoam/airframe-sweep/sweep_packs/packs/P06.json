@@ -1,0 +1,48 @@
+{
+ "pack_id": "P06",
+ "priority": 15,
+ "groups": [
+  {
+   "alpha": 10,
+   "beta": 5
+  },
+  {
+   "alpha": 15,
+   "beta": 0
+  },
+  {
+   "alpha": -15,
+   "beta": -2.5
+  },
+  {
+   "alpha": -15,
+   "beta": 2.5
+  },
+  {
+   "alpha": 15,
+   "beta": -2.5
+  }
+ ],
+ "V": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "cases": 55,
+ "env": {
+  "SURF_LEVEL": 5,
+  "FIN_LEVEL": 7,
+  "BOX_LEVEL": 3,
+  "NP": 5
+ },
+ "status": "pending",
+ "assigned_to": null
+}

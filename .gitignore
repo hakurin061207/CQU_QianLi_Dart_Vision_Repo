@@ -1,0 +1,12 @@
+# The local SDK is about 20 GB and contains large toolchains and binaries.
+# Keep this directory description in Git, but do not upload the SDK contents.
+/sdk_package/*
+!/sdk_package/README.md
+
+# Nested upstream/local repositories are handled separately.
+/LicheeRVNano/
+/myLicheeRVNano/
+
+# Python caches
+__pycache__/
+*.py[cod]

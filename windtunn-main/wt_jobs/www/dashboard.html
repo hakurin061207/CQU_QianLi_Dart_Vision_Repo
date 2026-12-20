@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镖体气动数据集监控台</title>
+<style>
+:root{--bg:#0a0e1a;--panel:#111830;--panel2:#0d1220;--tx:#dbe4ff;--dim:#8892b0;--acc:#3ecf7a;--warn:#e8b13e;--bad:#e05555;--line:#1c2540}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--tx);font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+h1{margin:0 0 4px;font-size:20px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;flex:1;min-width:230px}
+.card h3{margin:0 0 6px;font-size:13px;color:var(--dim);font-weight:600}
+.big{font-size:30px;font-weight:700;letter-spacing:.5px}
+.bar{height:8px;background:var(--panel2);border-radius:5px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f9e63,var(--acc));transition:width .4s}
+.note{color:var(--dim);font-size:12px;margin-top:6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:10px;font-size:12px;font-weight:600;margin-left:6px;vertical-align:middle}
+.pill.ok{background:#123622;color:#7be3a4}.pill.run{background:#0e2c44;color:#7cc4ff}.pill.warn{background:#3a2e10;color:#ffd97a}.pill.bad{background:#3a1414;color:#ff9a9a}.pill.idle{background:#23273a;color:#aab3d0}
+.tabs{margin:14px 0 10px;display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:var(--panel);color:var(--dim);border:1px solid var(--line);border-radius:8px;padding:7px 16px;cursor:pointer;font-size:13px}
+.tabs button.on{color:var(--tx);background:#1b2b4d;border-color:#3a55a0}
+.pane{display:none}
+.pane.on{display:block}
+#heatmap,#curves,#polar,#livecharts{overflow-x:auto}
+table.hm{border-collapse:collapse;margin:4px 0}
+table.hm th{color:var(--dim);font-size:11px;font-weight:400;padding:2px 6px}
+table.hm td{width:26px;height:26px;border:1px solid var(--line);border-radius:3px}
+table.hm td.d{background:rgba(62,207,122,.55)}
+table.hm td.c{background:rgba(232,177,62,.7);animation:blink 1.2s infinite}
+table.hm td.m{background:var(--panel2)}
+@keyframes blink{50%{opacity:.45}}
+.legend{color:var(--dim);font-size:12px;margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 12px;vertical-align:-2px}
+.vsel button{background:var(--panel);color:var(--dim);border:1px solid var(--line);border-radius:7px;padding:4px 13px;margin-right:5px;cursor:pointer}
+.vsel button.on{color:var(--tx);background:#1b2b4d;border-color:#3a55a0}
+.audit{white-space:pre-wrap;font:12px/1.6 Consolas,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px;min-height:200px}
+.slider{display:flex;align-items:center;gap:10px;margin:10px 0}
+.slider label{width:28px;color:var(--dim)}
+.slider input[type=range]{flex:1}
+.slider output{width:44px;text-align:right;font-family:Consolas,monospace}
+#sliders{max-width:340px}
+.mono{font:12px/1.7 Consolas,monospace;color:var(--dim);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:10px;overflow-x:auto;white-space:pre}
+#selftest{position:fixed;right:14px;bottom:14px;background:rgba(13,18,32,.92);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12px;color:var(--dim);z-index:9}
+.st{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.st.ok{background:var(--acc)}.st.warn{background:var(--warn)}.st.bad{background:var(--bad)}
+#selftest div{margin:2px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:13px}
+.kv b{color:var(--dim);font-weight:400}
+.meshbtn{background:#1b2b4d;color:var(--tx);border:1px solid #3a55a0;border-radius:7px;padding:3px 12px;cursor:pointer;font-size:12px}
+</style>
+</head>
+<body>
+<h1>🚀 镖体气动数据集监控台 <span style="color:var(--dim);font-size:13px">v3 · 平行基准 · 真铰链轴 v4</span></h1>
+<div class="sub" id="subtitle">数据加载中… <span style="opacity:.7">· 本机每 2min 拉新 qianli (WT_sync) · 页面 30s 轮询</span> <span id="subtext">数据加载中…</span> <span id="agebadge" class="pill idle">…</span> <span id="verbadge" class="pill idle">…</span></div>
+
+<div class="row">
+  <div class="card" style="flex:2.2">
+    <h3>T0-v2c 蓝基准扫气 (qianli CPU · L5/L7) <span id="phasepill" class="pill idle">—</span></h3>
+    <div class="big" id="t0done">—</div>
+    <div class="bar"><i id="t0bar" style="width:0%"></i></div>
+    <div class="note" id="t0info">—</div>
+    <div class="bar" style="height:5px"><i id="stepbar" style="width:0%;background:linear-gradient(90deg,#2c6d9e,#7cc4ff)"></i></div>
+    <div class="note" id="stepinfo">本工况求解步数 —</div>
+  </div>
+  <div class="card">
+    <h3>吞吐 / ETA</h3>
+    <div class="big" id="rate">—</div>
+    <div class="note" id="rateinfo">—</div>
+    <div class="note" id="etainfo">—</div>
+  </div>
+  <div class="card">
+    <h3>qianli 机器 / 守护</h3>
+    <div class="big" style="font-size:22px" id="machline">—</div>
+    <div class="note" id="machinfo">负载 — · 磁盘 —</div>
+    <div class="note">chain <span id="g_chain" class="pill idle">—</span> reaper <span id="g_reaper" class="pill idle">—</span> NAS <span id="g_nas" class="pill idle">—</span></div>
+  </div>
+  <div class="card">
+    <h3>审计 A1-A5 / A6</h3>
+    <div class="big"><span id="a15">—</span> <span style="color:var(--dim);font-size:16px">/</span> <span id="a6">—</span></div>
+    <div class="note" id="audnote">CY(β=0)偏置 / β镜像 / CLα 漂移 三锚</div>
+  </div>
+  <div class="card">
+    <h3>T2 GPU 队列 (5070 · v4 真轴) <span id="t2qpill" class="pill idle">—</span></h3>
+    <div class="big" style="font-size:22px"><span id="t1done">—</span> <span style="color:var(--dim);font-size:14px">· GPU</span> <span id="t2qdone">—</span></div>
+    <div class="note" id="t2qinfo">队列待同步…</div>
+    <div class="note" id="t2qlast">—</div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button data-p="p0" class="on">实时收敛</button><button data-p="p1">覆盖热力图</button>
+  <button data-p="p2">系数曲线</button><button data-p="p3">极曲线</button>
+  <button data-p="p4">审计明细</button><button data-p="p5">3D 受风工况</button>
+</div>
+
+<div class="pane on" id="p0">
+  <div class="row">
+    <div class="card" style="flex:1.4;min-width:520px">
+      <h3>当前工况收敛动态 <span id="livecase" class="pill idle">—</span></h3>
+      <div id="livecharts"></div>
+      <div class="note" id="livenote">等待首个求解工况 (meshing 阶段无残差流)…</div>
+    </div>
+    <div class="card" style="flex:1;min-width:300px">
+      <h3>蓝表最新行 (每完成一工况落一行)</h3>
+      <div class="mono" id="tabletail">—</div>
+      <h3 style="margin-top:14px">管线说明</h3>
+      <div class="note">blockMesh+snappy 建网格 (每姿态档首例) → clone 复用网格 (同姿态 4 个 V) → foamRun 14 核并行 → post_process 风轴系数落表 → case_reaper 清场。A1-A6 审计随每行落表自动跑。</div>
+      <div class="note">表: 546 = V{20~25} × α{13 档} × β{7 档} · δ=0 平行基准 · 几何 v4 真铰链轴</div>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="p1">
+  <div style="margin-bottom:8px"><b>V 档:</b><span class="vsel" id="vsel"></span></div>
+  <div id="heatmap"></div>
+  <div class="legend"><i style="background:rgba(62,207,122,.55)"></i>完成 <i style="background:rgba(232,177,62,.7)"></i>当前 <i style="background:#0a0e1a;border:1px solid #1c2540"></i>待跑 <span style="margin-left:16px">行=α(攻角) 列=β(侧滑)</span></div>
+</div>
+
+<div class="pane" id="p2">
+  <b>系数:</b><span class="vsel" id="csel"></span>
+  <div id="curves"></div>
+  <div class="note" id="slopeinfo"></div>
+</div>
+
+<div class="pane" id="p3"><div id="polar"></div><div class="note">CL-CD 极曲线 (β=0), 越靠左上阻力效率越高</div></div>
+
+<div class="pane" id="p4"><div class="audit" id="auditdetail">—</div></div>
+
+<div class="pane" id="p5">
+  <div class="row">
+    <div class="card" style="flex:2;min-width:420px">
+      <h3>受风工况动态渲染 (来流粒子 · 力矢量 · 表面速度)</h3>
+      <div id="view3d" style="height:400px"></div>
+      <div class="note" id="meshinfo">mesh 待加载…</div>
+      <div class="note" id="aeroread" style="font-family:Consolas,monospace;font-size:12px">气动查表: 待 aero_blue.json…</div>
+      <div class="note" style="font-size:11px">图例: <span style="color:#5ad0e0">━ 流线(色=速度 青→红)</span> · <span style="color:#3ecf7a">━ 升力 L</span> · <span style="color:#e05555">━ 阻力 D</span> · <span style="color:#e8b13e">━ 侧力 Y</span> · 表面: 速度色阶 青(慢)→红(快) · 真实 CFD 表面速度采样 (无场时势流近似回退) · 翼面绿斑 = 采样低速区 (翼缝区域, 待 Cp 重建) — 系数查 T0 蓝表 (α,β 双线性, V 钝感&lt;1%)</div>
+    </div>
+    <div class="card" style="flex:1;min-width:240px">
+      <h3>舵偏 δ1..δ4 [deg]</h3>
+      <div id="sliders"></div>
+      <div class="note">0° = 舵面平行弹轴 (v0.95 基准)。铰链轴 = v4 真轴 (双耳孔心连线)。</div>
+      <div class="note"><b>语义</b>: 机体固定 (风洞视角), α/β 滑块转来流箭头; 拖动 = 转相机视角, 滚轮缩放。</div>
+      <div class="note" id="alphaNote">来流: α=-15 β=0</div>
+      <h3 style="margin-top:14px">质量属性 (轴线选重心 + 重量)</h3>
+      <div class="slider"><label>m</label><input type="number" id="massIn" min="10" max="2000" step="0.1" style="width:90px"><output id="massOut">g</output></div>
+      <div class="slider"><label>x_cg</label><input type="range" id="cgIn" min="-0.1" max="0.1" step="0.0005"><output id="cgOut">—</output></div>
+      <div class="note" id="cgNote">—</div>
+      <button class="meshbtn" id="massSave">保存质量属性</button> <span id="massStat" class="note"></span>
+      <div class="note" style="margin-bottom:52px">🟠 橙线 = 自动锁定中轴线 (mesh 顶点 PCA, 换任意几何自适应); 🟠 橙球 = 你定的重心 (沿轴滑动)。保存入 UI 意图层 — 在跑的 T0-v2c 不受影响, 蓝表出全后随合并步骤应用正本+qianli 并以新 com 重算全表力矩。</div>
+    </div>
+  </div>
+</div>
+
+<div id="selftest">
+  <div><span class="st" id="st_data"></span>数据 <b id="st_data_t">…</b></div>
+  <div><span class="st" id="st_three"></span>three.js <b id="st_three_t">…</b></div>
+  <div><span class="st" id="st_gl"></span>WebGL <b id="st_gl_t">…</b></div>
+  <div><span class="st" id="st_mesh"></span>mesh <b id="st_mesh_t">…</b></div>
+</div>
+
+<script src="three.min.js" onerror="window.__three_fail=1"></script>
+<script src="wt3d_core.js"></script>
+<script src="wt3d_flow.js"></script>
+<script src="wt3d_readout.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const DATA={d:null,vSel:'25',cSel:'CL'};
+const PHASE={meshing:['网格 meshing','run'],solving:['求解 foamRun','run'],pipeline:['后处理/clone','run'],idle:['空闲','idle']};
+
+/* ---------- 自检面板 ---------- */
+function st(id,txt,cls){const d=$(id);if(d)d.className='st '+cls;const t=$(id+'_t');if(t)t.textContent=txt;}
+(function threeCheck(){
+  if(window.__three_fail){st('st_three','加载失败→2D降级','bad');}
+  else if(window.THREE){st('st_three','r'+THREE.REVISION,'ok');}
+  else{st('st_three','未就绪','warn');}
+})();
+
+/* ---------- 取数 (30s 轮询; mesh 版本走轻量戳, 变了才整页刷新) ---------- */
+function loadData(){
+  fetch('dashboard_data.json?_='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()})
+  .then(d=>{
+    DATA.d=d;renderAll();
+    st('st_data','OK · '+d.generated_ts,'ok');
+    document.title='('+d.t0.done+'/'+d.t0.total+') 镖体气动数据集监控台';
+    const ageMin=(Date.now()/1000-(d.generated_epoch||0))/60;
+    const ab=$('agebadge');
+    ab.textContent='数据年龄 '+ageMin.toFixed(1)+' min';
+    ab.className='pill '+(ageMin<5?'ok':(ageMin<15?'warn':'bad'));
+  })
+  .catch(e=>{window.__loadErr=(e&&e.stack||String(e));st('st_data','加载失败','bad');$('subtext').textContent='数据加载失败 — 先跑一次 J1 (jobs\\j1_sync_audit.bat)';});
+  fetch('mesh_version.json?_='+Date.now()).then(r=>r.json()).then(mv=>{
+    if(window.__meshVer && window.__meshVer!==mv.data_version){location.reload();return;}
+    const el=$('verbadge');
+    el.textContent=mv.data_version||'mesh-无版本戳';
+    el.className='pill '+((''+mv.data_version).includes('V4')?'ok':'bad');
+  }).catch(()=>{});
+}
+loadData();
+setInterval(loadData, 30000);
+setInterval(fetchAeroBlue, 30000); // 11-06 P1-10b: aero_blue 并入 30s 轮询 (fetchAeroBlue 带版本戳比对+退避; 首拉在 initAeroFX)
+
+function renderAll(){
+  init3d(); // 11-06 P0-3: 3D 最先初始化 — 后续数据块缺字段抛错时不再被 loadData 的 catch 吞掉整个 init3d
+  const d=DATA.d;
+  const safe=(tag,fn)=>{try{fn();}catch(e){console.warn('render['+tag+'] skip:',e);}}; // 缺字段子块降级跳过, 不弹 UI 错误
+  safe('cards',()=>{
+    $('subtext').textContent='生成于 '+d.generated_ts+' · 蓝表 '+d.sync.n_blue+'/'+d.t0.total+' (qianli 实时拉取)';
+    // --- T0 卡 ---
+    $('t0done').textContent=d.t0.done+' / '+d.t0.total;
+    $('t0bar').style.width=(100*d.t0.done/d.t0.total)+'%';
+    const eta=d.t0.eta_min?('ETA ~'+Math.floor(d.t0.eta_min/60)+'h'+String(d.t0.eta_min%60).padStart(2,'0')+'m'+(d.t0.eta_src?' ('+d.t0.eta_src+')':'')):'';
+    const lv=d.live||{};
+    const ph=PHASE[lv.phase]||['—','idle'];
+    const pp=$('phasepill');pp.textContent=lv.phase?ph[0]:'—';pp.className='pill '+ph[1];
+    $('t0info').textContent=(lv.case?('正在算 '+lv.case):('下一例 '+(d.t0.current||'—')))+'  '+eta;
+    // --- 本工况步数 ---
+    if(lv.steps!=null&&lv.endTime){
+      $('stepbar').style.width=Math.min(100,100*lv.steps/lv.endTime)+'%';
+      $('stepinfo').textContent='求解进度 '+lv.steps+' / '+lv.endTime+' 步'+(lv.last_time!=null?' (物理时 '+lv.last_time.toFixed(2)+'s)':'');
+    }else{$('stepbar').style.width='0%';$('stepinfo').textContent='本工况步数 — '+(lv.phase==='meshing'?'(网格阶段, 无求解步)':'');}
+    // --- 吞吐 ---
+    if(d.t0.eta_src&&d.t0.eta_src.startsWith('rolling')){
+      const mh=d.t0.eta_src.match(/([\d.]+) case\/min/);
+      if(mh){const cph=(+mh[1]*60).toFixed(1);$('rate').textContent=cph+' 工况/h';}
+      $('rateinfo').textContent='滚动实测 (近 6h 窗口, 自动剔除停机断点)';
+      const fin=new Date(Date.now()+d.t0.eta_min*60000);
+      $('etainfo').textContent='预计出全: '+fin.toLocaleDateString('zh-CN',{month:'numeric',day:'numeric'})+' '+fin.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
+    }else{$('rate').textContent='—';$('rateinfo').textContent='引擎停滞/低速期 — 滚动速率待推进恢复';$('etainfo').textContent=eta?'ETA 见 T0 扫气卡':'—';} // 11-06: 非 rolling 不再复述完整 ETA 长文案 (T0 扫气卡已有, 双份去重)
+    // --- 机器/守护 ---
+    if(lv.load){
+      $('machline').textContent='负载 '+lv.load[0].toFixed(1)+' / 14 核';
+      $('machinfo').textContent='磁盘余 '+($('machinfo').dataset.d=lv.disk_avail||'—')+(lv.disk_avail?'':'');
+      const lamp=(id,ok,okT,badT)=>{const e=$(id);e.textContent=ok?okT:badT;e.className='pill '+(ok?'ok':'bad');};
+      lamp('g_chain',(lv.chain||0)>0,'在岗','掉线!');
+      lamp('g_reaper',(lv.reaper||0)>0,'在岗','掉线!');
+      const nn=$('g_nas');nn.textContent=(lv.nas||'—').toUpperCase();nn.className='pill '+((lv.nas==='up')?'ok':'warn');
+    }
+    // --- 审计/T1/T2 ---
+    const av=x=>({PASS:['PASS','ok'],FAIL:['FAIL','bad'],WARN:['WARN','warn'],SKIP:['SKIP','warn'],ERR:['ERR','bad']}[x]||['—','idle']);
+    const [a15t,a15c]=av(d.audit.a1a5),[a6t,a6c]=av(d.audit.a6);
+    $('a15').textContent=a15t;$('a15').className='pill '+a15c;$('a6').textContent=a6t;$('a6').className='pill '+a6c;
+    $('t1done').textContent='T1 '+d.t1.done+' / '+d.t1.total;
+    const tq=d.t2q||{};
+    $('t2qdone').textContent='T2q '+tq.cases+' 例';
+    const tp=$('t2qpill');tp.textContent=tq.running?'队列在跑':'空闲/完成';tp.className='pill '+(tq.running?'run':'idle');
+    if(tq.last)$('t2qinfo').textContent='末例 '+tq.last.tag+' (α='+tq.last.alpha+'° β='+tq.last.beta+'° NX='+tq.last.nx+')';
+    if(tq.last)$('t2qlast').textContent='fx='+tq.last.fx+' fy='+tq.last.fy+' fz='+tq.last.fz+(tq.log_tail?(' · '+tq.log_tail[tq.log_tail.length-1].slice(0,60)):'');
+  });
+  safe('live',drawLive);safe('heat',drawHeat);safe('curves',drawCurves);safe('polar',drawPolar);safe('audit',drawAudit);
+}
+
+/* ---------- 实时收敛 ---------- */
+function drawLive(){
+  const d=DATA.d;if(!d||!d.live)return;
+  const lv=d.live;
+  $('livecase').textContent=lv.case||'—';
+  $('livecase').className='pill '+(PHASE[lv.phase]?PHASE[lv.phase][1]:'idle');
+  const charts=[];
+  const res=lv.residuals||{};
+  const nU=(res.Ux||[]).length,nP=(res.p||[]).length;
+  if(nU>3||nP>3){
+    const nn=Math.max(nU,nP);
+    const mk=(arr)=>arr.map((v,i)=>[i,Math.log10(Math.max(v,1e-12))]);
+    const series=[];
+    if(nU>3)series.push({n:'Ux 残差 (log10)',c:'#38bdc8',pts:mk(res.Ux)});
+    if(nP>3)series.push({n:'p 残差 (log10)',c:'#e8b13e',pts:mk(res.p)});
+    charts.push('<div style="margin-bottom:10px">'+svgLine(880,220,{l:46,r:16,t:18,b:30},[0,nn-1],[-8,0],'求解步 (最近 '+nn+' 步)','initial residual',series)+'</div>');
+  }
+  const F=lv.forces||[];
+  if(F.length>3){
+    const series=[
+      {n:'CL (风轴, 14核聚合)',c:'#3ecf7a',pts:F.map(p=>[p[0],p[1]])},
+      {n:'CD',c:'#e05555',pts:F.map(p=>[p[0],p[2]])}];
+    let cl=0,cn=0;F.slice(-40).forEach(p=>{cl+=p[1];cn+=p[2];});
+    charts.push('<div>'+svgLine(880,220,{l:46,r:16,t:18,b:30},[F[0][0],F[F.length-1][0]],[-1.2,1.2],'物理时间 t [s] — 末 40 样本均值 CL='+ (cl/Math.min(40,F.length)).toFixed(3)+' CD='+(cn/Math.min(40,F.length)).toFixed(3),series.length?'CL / CD':'',series)+'</div>');
+  }
+  $('livecharts').innerHTML=charts.join('')||'<div class="note">暂无求解数据 — '+(lv.phase==='meshing'?'当前工况在网格阶段 (blockMesh+snappy), 进入 foamRun 后残差/力曲线出现':'待引擎数据')+'</div>';
+  $('livenote').textContent=lv.err?('live 拉取异常: '+lv.err):(lv.phase==='solving'?'foamRun 并行求解中 — 曲线平稳下降=收敛健康; 阶跃=clone 切新工况':'—');
+  // 表尾
+  if(lv.table_tail&&lv.table_tail.length)$('tabletail').textContent=lv.table_tail.join('\n');
+}
+
+/* ---------- 热力图 ---------- */
+/* V 档 11-06 曼波"UI 全部适配最新 V 域": 旧四档 15/20/25/30 → 新六档 20~25 (1m/s 步进, 与 J1 VS/TOTAL=546 同源) */
+(function(){const s=$('vsel');['20','21','22','23','24','25'].forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>{DATA.vSel=v;[...s.children].forEach(x=>x.classList.toggle('on',x===b));drawHeat();};if(v==='25')b.classList.add('on');s.appendChild(b);});})();
+function drawHeat(){
+  const d=DATA.d;if(!d)return;
+  const A=[-15,-12.5,-10,-7.5,-5,-2.5,0,2.5,5,7.5,10,12.5,15],B=[-15,-10,-5,0,5,10,15];
+  const m=d.coverage[DATA.vSel]||[];
+  const cur=(d.live&&d.live.case)||d.t0.current||'';
+  const cm=cur.match(/a(-?[\d.]+)_b(-?[\d.]+)/);
+  let h='<table class="hm"><tr><th>α\\β</th>'+B.map(b=>'<th>'+b+'</th>').join('')+'</tr>';
+  A.forEach((a,i)=>{h+='<tr><th>'+a+'</th>'+B.map((b,j)=>{
+    let cls=m[i]&&m[i][j]?'d':'m';
+    if(cm&&Math.abs(parseFloat(cm[1])-a)<1e-6&&Math.abs(parseFloat(cm[2])-b)<1e-6&&m[i]&&!m[i][j])cls='c';
+    return '<td class="'+cls+'"></td>';}).join('')+'</tr>';});
+  $('heatmap').innerHTML=h+'</table>';
+}
+
+/* ---------- SVG 曲线 ---------- */
+function svgLine(w,h,pad,xr,yr,xlab,ylab,series,extra){
+  const X=x=>pad.l+(x-xr[0])/(xr[1]-xr[0]||1)*(w-pad.l-pad.r);
+  const Y=y=>h-pad.b-(y-yr[0])/(yr[1]-yr[0]||1)*(h-pad.t-pad.b);
+  let s='<svg width="'+w+'" height="'+h+'" style="background:var(--panel);border-radius:10px;max-width:100%">';
+  const yt=(yr[1]-yr[0])/5;
+  for(let i=0;i<=5;i++){const y=yr[0]+yt*i;s+='<line x1="'+X(xr[0])+'" y1="'+Y(y)+'" x2="'+X(xr[1])+'" y2="'+Y(y)+'" stroke="#1c2540"/><text x="4" y="'+(Y(y)+3)+'" fill="#8892b0" font-size="11">'+y.toFixed(2)+'</text>';}
+  const xt=(xr[1]-xr[0])/6;
+  for(let i=0;i<=6;i++){const x=xr[0]+xt*i;s+='<text x="'+(X(x)-8)+'" y="'+(h-6)+'" fill="#8892b0" font-size="11">'+(+x.toFixed(1))+'</text><line x1="'+X(x)+'" y1="'+Y(yr[0])+'" x2="'+X(x)+'" y2="'+Y(yr[1])+'" stroke="#1c2540"/>';}
+  series.forEach(sr=>{let p='',pen=false;sr.pts.forEach(pt=>{if(!pt||!isFinite(pt[1])){pen=false;return;}p+=(pen?'L':'M')+X(pt[0]).toFixed(1)+' '+Y(pt[1]).toFixed(1)+' ';pen=true;});
+    s+='<path d="'+p+'" fill="none" stroke="'+sr.c+'" stroke-width="2"/>';});
+  if(extra)s+=extra(X,Y);
+  s+='<text x="'+(w/2)+'" y="14" text-anchor="middle" fill="#8892b0" font-size="12">'+xlab+'</text><text x="12" y="'+(h/2)+'" transform="rotate(-90 12 '+(h/2)+')" fill="#8892b0" font-size="12">'+ylab+'</text>';
+  let lg='';series.forEach((sr,i)=>{lg+='<rect x="'+(w-130)+'" y="'+(20+i*16)+'" width="10" height="4" fill="'+sr.c+'"/><text x="'+(w-115)+'" y="'+(24+i*16)+'" fill="#aab3d0" font-size="11">'+sr.n+'</text>';});
+  return s+lg+'</svg>';
+}
+const VCOL={'20':'#4a90e2','21':'#38bdc8','22':'#3ecf7a','23':'#c8d43e','24':'#e8b13e','25':'#c85ad0'};  // 六档 V 各配色 (V=25 品红避让 CL 红基准)
+const CCONF={CL:{yr:[-1.4,1.4],yl:'CL'},CD:{yr:[0,1.6],yl:'CD'},Cm:{yr:[-0.5,0.5],yl:'Cm (抬头+)'},CY:{yr:[-0.9,0.9],yl:'CY (右+)'}};
+function drawCurves(){
+  const d=DATA.d;if(!d)return;
+  const csel=$('csel');if(!csel.children.length)['CL','CD','Cm','CY'].forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{DATA.cSel=n;[...csel.children].forEach(x=>x.classList.toggle('on',x===b));drawCurves();};if(n===DATA.cSel)b.classList.add('on');csel.appendChild(b);});
+  const k=DATA.cSel,cf=CCONF[k];
+  const A=d.curves.blue.alpha;
+  const ss=[];
+  Object.keys(d.curves.blue.byV).forEach(v=>{const ys=d.curves.blue.byV[v][k];ss.push({n:'V='+v,c:VCOL[v]||'#888',pts:A.map((a,j)=>ys[j]==null?null:[a,ys[j]])});});
+  if(k==='CL'&&d.curves.red_v25.alpha)ss.push({n:'V=25 红基准(折叠)',c:'#e05555',pts:d.curves.red_v25.alpha.map((a,i)=>[a,d.curves.red_v25.CL[i]])});
+  $('curves').innerHTML='<div>'+svgLine(980,430,{l:48,r:16,t:20,b:30},[-15,15],[cf.yr[0],cf.yr[1]],'α [deg]  (β=0 行, 蓝线随扫气生长)',cf.yl,ss)+'</div>';
+  $('slopeinfo').textContent=d.curves.cl_slope_per_rad?('蓝表 CL_α (V=25, β=0, |α|≤7.5 线性拟合) = '+d.curves.cl_slope_per_rad.toFixed(2)+' /rad — 锚定验收值 2.52/rad'):'蓝表 β=0 行尚不足, 斜率待数据';
+}
+
+/* ---------- 极曲线 ---------- */
+function drawPolar(){
+  const d=DATA.d;if(!d||!d.curves.polar)return;
+  const series=Object.keys(d.curves.polar).map(v=>({n:'V='+v,c:VCOL[v]||'#888',pts:d.curves.polar[v].map(p=>[p[0],p[1]])}));
+  $('polar').innerHTML=svgLine(940,430,{l:48,r:16,t:20,b:30},[0,1.6],[-1.4,1.4],'CD','CL',series);
+}
+
+/* ---------- 审计明细 ---------- */
+function drawAudit(){
+  const d=DATA.d;if(!d)return;
+  $('auditdetail').textContent=(d.audit.a6_lines||[]).join('\n')||'(无 A6 输出 — 先跑 J1)';
+}
+
+/* ---------- 3D 姿态 ---------- */
+function setMeshInfo(txt,cls){$('meshinfo').innerHTML=txt;st('st_mesh',cls==='ok'?'OK':(cls==='bad'?'失败':'加载中'),cls);}
+/* ---------- 3D 装配层 (P2 拆分) ----------
+   已迁出: init3d 基建 (renderer/相机/自写 orbit/灯光/GridHelper/rAF/触摸/ResizeObserver) → wt3d_core.js;
+   AERO 数据源/势流/jet 色表/Tube 流线合并几何/粒子层/aeroTick → wt3d_flow.js;
+   aeroBilinear 查表/力矢量三箭头/表面速度色/paintSurfaceSpeed/readout → wt3d_readout.js。
+   本块只留 mesh 拉取+PCA 轴线+fins 装配 (依赖 readout.initAeroFX 与下方 applyDeltas/initMassUI)。 */
+    window.__loadMesh=function(){
+      setMeshInfo('mesh 加载中… (约 14MB, 本地秒到)','warn');
+      fetch('dart_parallel_mesh.json?_='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(mesh=>{
+      const dart=T3.dart,scene=T3.scene;if(!dart||!scene)return; // P2: 原闭包句柄 → core 的 T3
+        while(dart.children.length)dart.remove(dart.children[0]);
+        T3.groups=[];
+        const mat=new THREE.MeshStandardMaterial({color:0x7a86b8,metalness:.15,roughness:.6,side:THREE.DoubleSide});
+        const bgeo=new THREE.BufferGeometry();
+        bgeo.setAttribute('position',new THREE.Float32BufferAttribute(mesh.body.pos,3));
+        bgeo.computeVertexNormals();dart.add(new THREE.Mesh(bgeo,mat));
+        // ---- 自动锁定中轴线: body 顶点 PCA 主轴 + 截面质心 (任意镖体自适应, 曼波 11-01) ----
+        (function(){
+          const bp=mesh.body.pos,n=bp.length/3;
+          let cx=0,cy=0,cz=0;
+          for(let i=0;i<bp.length;i+=3){cx+=bp[i];cy+=bp[i+1];cz+=bp[i+2];}
+          cx/=n;cy/=n;cz/=n;
+          let vx=1,vy=0,vz=0;
+          for(let it=0;it<24;it++){
+            let nx=0,ny=0,nz=0;
+            for(let i=0;i<bp.length;i+=3){
+              const dx=bp[i]-cx,dy=bp[i+1]-cy,dz=bp[i+2]-cz,d=dx*vx+dy*vy+dz*vz;
+              nx+=dx*d;ny+=dy*d;nz+=dz*d;
+            }
+            const ln=Math.hypot(nx,ny,nz)||1;vx=nx/ln;vy=ny/ln;vz=nz/ln;
+          }
+          if(vx<0){vx=-vx;vy=-vy;vz=-vz;}   // 指向 +x (镖头)
+          let tmin=1e9,tmax=-1e9;
+          for(let i=0;i<bp.length;i+=3){
+            const t=(bp[i]-cx)*vx+(bp[i+1]-cy)*vy+(bp[i+2]-cz)*vz;
+            if(t<tmin)tmin=t;if(t>tmax)tmax=t;
+          }
+          T3.axis={c:[cx,cy,cz],u:[vx,vy,vz],tmin:tmin,tmax:tmax};
+          const a0=new THREE.Vector3(cx+vx*(tmin-.012),cy+vy*(tmin-.012),cz+vz*(tmin-.012));
+          const a1=new THREE.Vector3(cx+vx*(tmax+.012),cy+vy*(tmax+.012),cz+vz*(tmax+.012));
+          // X 光穿透渲染: 轴线/重心在体内也可见 (com 在弹轴上必然被机身包住)
+          const xray={depthTest:false,transparent:true,opacity:.95};
+          const axisLine=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a0,a1]),
+            new THREE.LineBasicMaterial({color:0xff9a3c,...xray}));
+          axisLine.renderOrder=998;dart.add(axisLine);
+          const tickG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,.012,.012)]);
+          [a0,a1].forEach(p=>{const tk=new THREE.Line(tickG.clone(),new THREE.LineBasicMaterial({color:0xff9a3c,...xray}));tk.renderOrder=998;tk.position.copy(p);dart.add(tk);});
+          const cg=new THREE.Mesh(new THREE.SphereGeometry(.006,16,12),
+            new THREE.MeshBasicMaterial({color:0xffb020,depthTest:false,transparent:true,opacity:1}));
+          cg.renderOrder=999;dart.add(cg);
+          const cgRodG=new THREE.BufferGeometry().setFromPoints(
+            [new THREE.Vector3(0,-.05,0),new THREE.Vector3(0,.05,0)]);
+          const cgRod=new THREE.Line(cgRodG,new THREE.LineBasicMaterial({color:0xffb020,depthTest:false,transparent:true,opacity:.9}));
+          cgRod.renderOrder=999;cg.add(cgRod);
+          T3.cg=cg;
+          initMassUI();
+        })();
+        mesh.fins.forEach(f=>{
+          const g=new THREE.Group();g.position.set(f.hinge_point[0],f.hinge_point[1],f.hinge_point[2]);
+          const geo=new THREE.BufferGeometry();
+          const rel=[];for(let i=0;i<f.pos.length;i+=3)rel.push(f.pos[i]-f.hinge_point[0],f.pos[i+1]-f.hinge_point[1],f.pos[i+2]-f.hinge_point[2]);
+          geo.setAttribute('position',new THREE.Float32BufferAttribute(rel,3));geo.computeVertexNormals();
+          const fm=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x3ecf7a,metalness:.2,roughness:.5,side:THREE.DoubleSide,emissive:0x0c3d1f}));
+          g.add(fm);
+          const axDir=new THREE.Vector3(f.hinge_axis[0],f.hinge_axis[1],f.hinge_axis[2]).normalize();
+          const half=0.016;
+          const axGeo=new THREE.BufferGeometry().setFromPoints([
+            axDir.clone().multiplyScalar(-half), axDir.clone().multiplyScalar(half)]);
+          g.add(new THREE.Line(axGeo,new THREE.LineBasicMaterial({color:0xff4477})));
+          dart.add(g);
+          T3.groups.push({g,axis:axDir,base:f.hinge_point});
+        });
+        T3.ready=true;window.__meshVer=mesh.data_version;applyDeltas();
+        initAeroFX(scene,dart);window.__aeroVisible=true; // 飞镖工况动态渲染 (11-04)
+        setMeshInfo('mesh OK · '+mesh.data_version+' · '+mesh.body.pos.length/9+' 面片 — 拖转/滚轮/滑块均可','ok');
+      })
+      .catch(e=>{setMeshInfo('mesh 加载失败: '+String(e).slice(0,60)+' <button class="meshbtn" onclick="__loadMesh()">重试</button>','bad');
+        st('st_mesh','失败','bad');});
+    };
+/* 2D 降级: 俯视示意 */
+function draw2d(){
+  const c=$('c2d');if(!c)return;const x=c.getContext('2d');
+  x.fillStyle='#0d1220';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#7a86b8';x.fillRect(c.width/2-30,c.height/2-12,120,24);
+  x.fillStyle='#3ecf7a';
+  const d=DATA.d?[[1,45],[1,-45],[1,-45],[1,45]]:[[0,0],[0,0],[0,0],[0,0]];
+  d.forEach((f,i)=>{x.save();x.translate(c.width/2+60,c.height/2);x.rotate((i<2?1:-1)*Math.PI/4*f[1]/45*Math.max(.2,1-Math.abs(T3.d2d||0)/90));x.fillRect(0,-8,50,6);x.restore();});
+  x.fillStyle='#38bdc8';x.fillText('2D 降级模式 (three.js 不可用) — 俯视示意',12,20);
+  x.fillText('来流 →',c.width/2-100,c.height/2+4);
+}
+/* 滑块 */
+(function(){
+  const names=['δ1','δ2','δ3','δ4'];
+  const box=$('sliders');
+  names.forEach((n,i)=>{const w=document.createElement('div');w.className='slider';
+    w.innerHTML='<label>'+n+'</label><input type="range" min="-45" max="45" value="0" step="1"><output>0°</output>';
+    const inp=w.querySelector('input'),out=w.querySelector('output');
+    inp.oninput=()=>{out.textContent=inp.value+'°';T3.d2d=+inp.value;applyDeltas();};
+    box.appendChild(w);});
+  const ap=document.createElement('div');ap.className='slider';
+  // 默认 α=-15 (11-06 曼波"默认工况歪"根治: α=0 收敛场在引擎 β=0 档未到, a-15_b0 是 v3 品质精确匹配)
+  ap.innerHTML='<label>α</label><input type="range" min="-15" max="15" value="-15" step="1"><output>-15°</output>';
+  const ai=ap.querySelector('input'),ao=ap.querySelector('output');
+  ai.oninput=()=>{ao.textContent=ai.value+'°';$('alphaNote').textContent='来流: α='+ai.value+'° β='+($('betaIn')?$('betaIn').value:0)+'°';if(window.__applyFlow)window.__applyFlow(+ai.value,+($('betaIn')?$('betaIn').value:0));};
+  box.appendChild(ap);
+  const bp=document.createElement('div');bp.className='slider';
+  bp.innerHTML='<label>β</label><input id="betaIn" type="range" min="-15" max="15" value="0" step="1"><output>0°</output>';
+  const bi=bp.querySelector('input'),bo=bp.querySelector('output');
+  bi.oninput=()=>{bo.textContent=bi.value+'°';$('alphaNote').textContent='来流: α='+ai.value+'° β='+bi.value+'°';if(window.__applyFlow)window.__applyFlow(+ai.value,+bi.value);};
+  box.appendChild(bp);
+})();
+function applyDeltas(){
+  if(!T3.ready)return;
+  const ds=[...document.querySelectorAll('#sliders input[type=range]')].slice(0,4).map(i=>+i.value);
+  T3.groups.forEach((fg,i)=>{const dd=ds[i]||0;const q=new THREE.Quaternion().setFromAxisAngle(fg.axis,dd*Math.PI/180);fg.g.quaternion.copy(q);});
+  if(T3.d2)draw2d();
+}
+/* ---------- 质量属性 UI: 轴线选重心 + 重量 (曼波 11-01) ---------- */
+function setCG(t){
+  const a=T3.axis;if(!a||!T3.cg)return;
+  T3.cg.position.set(a.c[0]+a.u[0]*t,a.c[1]+a.u[1]*t,a.c[2]+a.u[2]*t);
+  const xmm=(a.c[0]+a.u[0]*t)*1000;
+  const headDist=(a.tmax-t)*1000;
+  $('cgOut').textContent=xmm.toFixed(1)+'mm';
+  $('cgNote').innerHTML='距镖头 <b>'+headDist.toFixed(1)+'</b> mm · 弹轴坐标 x='+xmm.toFixed(1)+' mm (y=z=0, 轴上) · 落盘后随蓝表出全统一应用 (recompute_cm 零重跑重算全表力矩)';
+}
+function massStatMsg(txt,bad){const el=$('massStat');el.textContent=txt;el.style.color=bad?'var(--bad)':'';} // 11-08 E: 失败红字 (--bad), 成功回默认色
+function initMassUI(){
+  const a=T3.axis,ci=$('cgIn');
+  ci.min=a.tmin;ci.max=a.tmax;ci.step=0.0005;
+  ci.oninput=()=>setCG(+ci.value);
+  $('massSave').onclick=()=>{
+    const t=+ci.value, xmm=(a.c[0]+a.u[0]*t)*1000;
+    const m=+$('massIn').value;
+    if(!(isFinite(m)&&m>=10&&m<=2000)){massStatMsg('拒绝: m 需为 10-2000 g (当前输入 "'+$('massIn').value+'")',true);return;} // 11-08 B+C: GET 回填前空值 +''=0 曾直发入库, 前端拦下 (服务端 400 为兜底)
+    if(!(isFinite(xmm)&&Math.abs(xmm)<=200)){massStatMsg('拒绝: com_x 越界 (|x|≤200mm, 当前 '+xmm.toFixed(1)+')',true);return;} // 11-08 C: 与服务端 ±200 同域
+    massStatMsg('保存中…');
+    fetch('/api/mass_props',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mass_g:m,com_x_mm:xmm})})
+    .then(r=>r.json()).then(r=>{
+      massStatMsg(r.ok?('已存 ✓ '+r.saved.updated):('失败: '+r.err),!r.ok);
+    }).catch(e=>{massStatMsg('失败: '+String(e).slice(0,60),true);});
+  };
+  fetch('/api/mass_props').then(r=>r.json()).then(mp=>{
+    if(isFinite(+mp.mass_g))$('massIn').value=mp.mass_g; // 11-08: 字段异常时不清空已填输入 (后续保存校验兜底)
+    if(isFinite(+mp.com_x_mm)){
+      let t=(mp.com_x_mm/1000-a.c[0])/a.u[0];
+      ci.value=Math.max(a.tmin,Math.min(a.tmax,t));
+      setCG(+ci.value);
+    }
+    if(window.__uiCGPending!=null){ // 11-06 UI 状态恢复: 会话内拖过的 cg 优先于服务器定值 (未保存的浏览态也要回放)
+      ci.value=Math.max(a.tmin,Math.min(a.tmax,window.__uiCGPending));setCG(+ci.value);window.__uiCGPending=null;}
+    if(mp.updated)massStatMsg('已存定值 · '+mp.updated);
+  }).catch(()=>{ // 11-08 A: 服务重启/文件缺失不再未捕获 rejection
+    massStatMsg('拉取失败 — 未回填已存定值 (httpd 服务在吗?)',true);
+    if(window.__uiCGPending!=null){ // don't-break: 回填失败也会话内浏览态优先回放, 消费即清 (与成功路径同语义)
+      ci.value=Math.max(a.tmin,Math.min(a.tmax,window.__uiCGPending));setCG(+ci.value);window.__uiCGPending=null;}
+  });
+}
+/* tabs */
+window.__aeroVisible=true;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));
+  window.__aeroVisible=(b.dataset.p==='p5'); // 受风渲染: 非 p5 页暂停粒子推进 (省 CPU)
+  if(b.dataset.p==='p5'&&T3.resize){ // 11-06 P0-4b: 3D tab 激活时 canvas 尺寸才可用 (display:none 期 clientWidth=0)
+    T3.resize();
+    setTimeout(()=>{try{T3.resize();}catch(e){}},300); // 11-08 三重防御: 布局稳定后再复查 (flex wrap 回绕/字体加载晚于激活; IAB 实测 RO 变化回调可停摆)
+  }
+});
+// α/β 滑块 → 查表/矢量/压力联动 (δ 滑块只动几何, 查表未含)
+(function(){
+  const ins=document.querySelectorAll('#sliders input[type=range]');
+  if(ins.length>=6){
+    let settleT=null, lastKey='';
+    const onA=()=>{try{updateAero();}catch(e){console.warn('updateAero:',e);} // 11-06: mesh 未就绪等瞬态静默 (不塞 __updErr)
+      // 姿态流线加载: 最新意图模式 (连续拖动只取最终值, 停 600ms 才 fetch; 加载中徽标)
+      if(!AERO.poseIdx)return;
+      const key=ins[4].value+'_'+ins[5].value;
+      if(key===lastKey)return; lastKey=key;
+      if(settleT)clearTimeout(settleT);
+      $('aeroread').innerHTML='姿态流线加载中… (α='+ins[4].value+'° β='+ins[5].value+'°)';
+      settleT=setTimeout(()=>{
+        loadPoseFor(+ins[4].value,+ins[5].value)
+          .catch(e=>{
+            // 该姿态无收敛场 → 隐藏流线组 (不冒充), 显式标注
+            AERO.streamsOn=false;  // 11-06 分层: 流线隐藏 → 粒子恢复全量 (与流线显隐同源)
+            (AERO.tubesN||[]).forEach(t=>t.visible=false);
+            (AERO.tubesF||[]).forEach(t=>t.visible=false);
+            if(AERO.sl)AERO.sl.visible=false;
+            if(AERO.slNear)AERO.slNear.visible=false;
+            $('aeroread').innerHTML='该姿态 (α='+ins[4].value+'° β='+ins[5].value+'°) 收敛场流线待产出 — 引擎收割后自动补';
+          });
+      },600);
+    };
+    ins[4].addEventListener('input',onA);ins[5].addEventListener('input',onA);
+  }
+})();
+
+/* ---------- UI 状态持久化 (11-06: mesh 版本时差触发的整页 reload 不再丢 tab/相机/滑块) ----------
+   存: pagehide/beforeunload → sessionStorage 'wt_ui_state' (JSON: activeTab/cam/sliders/cg)。
+   恢: 本块 (脚本尾 = DOM 已就绪) — tab 调既有按钮 onclick (pane 切换+__aeroVisible+p5 resize 语义全走);
+   滑块赋值 + dispatch input 让联动跑 (δ→applyDeltas, α/β→updateAero/setFlow/姿态流线 debounce);
+   相机轮询等 __cam (init3d 在首轮数据 fetch 后才建) 就绪再回放, 只动相机不碰默认 setFlow;
+   cg 挂 __uiCGPending 由 initMassUI 落值后应用 (/api fetch 会异步覆写, 时序见彼处)。
+   全程 try/catch + 字段校验: 值损坏/缺字段静默跳过用默认。 */
+(function(){
+  const KEY='wt_ui_state';
+  function saveUIState(){
+    try{
+      const tb=document.querySelector('.tabs button.on');
+      const cam=window.__cam?{theta:window.__cam.theta,phi:window.__cam.phi,R:window.__cam.R}:null;
+      const sliders=[...document.querySelectorAll('#sliders input[type=range]')].map(i=>i.value);
+      const cgEl=document.getElementById('cgIn');
+      sessionStorage.setItem(KEY,JSON.stringify({activeTab:tb?tb.dataset.p:null,cam:cam,sliders:sliders,cg:cgEl?cgEl.value:null}));
+    }catch(e){}
+  }
+  window.addEventListener('pagehide',saveUIState);
+  window.addEventListener('beforeunload',saveUIState);
+  let st=null;
+  try{st=JSON.parse(sessionStorage.getItem(KEY)||'null');}catch(e){st=null;}
+  if(!st||typeof st!=='object')return;
+  try{ // ① tab 恢复 (默认 p0 = HTML 初始态, 无需动作)
+    if(st.activeTab&&st.activeTab!=='p0'){
+      const b=document.querySelector('.tabs button[data-p="'+(''+st.activeTab).replace(/[^a-z0-9]/gi,'')+'"]');
+      if(b&&typeof b.onclick==='function')b.onclick();
+    }
+  }catch(e){}
+  try{ // ② 滑块恢复 (6 个: δ1..δ4, α, β — 赋值+dispatch input 触发全部联动)
+    const ins=document.querySelectorAll('#sliders input[type=range]');
+    if(Array.isArray(st.sliders)&&st.sliders.length===6&&ins.length===6){
+      ins.forEach((inp,i)=>{
+        const v=+st.sliders[i];
+        if(!isFinite(v))return;
+        inp.value=Math.max(+inp.min,Math.min(+inp.max,v));
+        inp.dispatchEvent(new Event('input'));
+      });
+    }
+  }catch(e){}
+  try{ // ③ 相机恢复: 200ms 轮询等 __cam/__applyCam (2D 降级无 __cam → 40s 超时放弃)
+    if(st.cam&&[st.cam.theta,st.cam.phi,st.cam.R].every(isFinite)){
+      const c=st.cam;let n=0;
+      const iv=setInterval(()=>{
+        if(window.__cam&&window.__applyCam){
+          clearInterval(iv);
+          window.__cam.theta=+c.theta;
+          window.__cam.phi=Math.max(-1.4,Math.min(1.4,+c.phi));
+          window.__cam.R=Math.max(.2,Math.min(.9,+c.R));
+          window.__applyCam();
+          try{if(T3.resize)T3.resize();}catch(e2){} // 恢复到 p5 时 canvas 尺寸此刻才可测 (init3d 晚于 tab 恢复)
+        }else if(++n>200)clearInterval(iv);
+      },200);
+    }
+  }catch(e){}
+  try{ // ④ cg 待恢复标记 (initMassUI 的服务器 fetch 落值后应用)
+    if(st.cg!=null&&isFinite(+st.cg))window.__uiCGPending=+st.cg;
+  }catch(e){}
+})();
+
+</script>
+</body>
+</html>

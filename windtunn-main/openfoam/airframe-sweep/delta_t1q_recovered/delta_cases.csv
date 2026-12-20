@@ -1,0 +1,17 @@
+tag,d1,d2,d3,d4,note
+d0,0,0,0,0,baseline: byte-identical to cfd_v4parts
+d1p,10,0,0,0,single fin_1 +10
+d1m,-10,0,0,0,single fin_1 -10
+d2p,0,10,0,0,single fin_2 +10
+d2m,0,-10,0,0,single fin_2 -10
+d3p,0,0,10,0,single fin_3 +10
+d3m,0,0,-10,0,single fin_3 -10
+d4p,0,0,0,10,single fin_4 +10
+d4m,0,0,0,-10,single fin_4 -10
+allp,10,10,10,10,all +10 co-deflection
+allm,-10,-10,-10,-10,all -10 (sign symmetry check)
+d13p,10,0,10,0,diagonal pair 1+3 same sense
+d24p,0,10,0,10,diagonal pair 2+4 same sense
+d13dd,10,0,-10,0,diagonal differential 1+/3- (roll mode)
+d24dd,0,10,0,-10,diagonal differential 2+/4- (roll mode)
+d12p,10,10,0,0,adjacent pair 1+2 same sense

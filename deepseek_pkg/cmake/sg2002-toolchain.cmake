@@ -1,0 +1,12 @@
+set(CMAKE_SYSTEM_NAME Linux)
+set(CMAKE_SYSTEM_PROCESSOR riscv64)
+
+get_filename_component(_pkg_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+get_filename_component(_default_toolchain "${_pkg_root}/../sdk_package/host-tools/gcc/riscv64-linux-musl-x86_64" ABSOLUTE)
+set(SG2002_TOOLCHAIN_ROOT "${_default_toolchain}" CACHE PATH "RISC-V musl cross toolchain")
+set(CMAKE_C_COMPILER "${SG2002_TOOLCHAIN_ROOT}/bin/riscv64-unknown-linux-musl-gcc")
+set(CMAKE_CXX_COMPILER "${SG2002_TOOLCHAIN_ROOT}/bin/riscv64-unknown-linux-musl-g++")
+set(CMAKE_FIND_ROOT_PATH "${SG2002_TOOLCHAIN_ROOT}/sysroot")
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)

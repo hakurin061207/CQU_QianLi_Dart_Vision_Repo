@@ -1,0 +1,48 @@
+{
+ "pack_id": "P11",
+ "priority": 25.0,
+ "groups": [
+  {
+   "alpha": 22.5,
+   "beta": -2.5
+  },
+  {
+   "alpha": 22.5,
+   "beta": 2.5
+  },
+  {
+   "alpha": 25,
+   "beta": 0
+  },
+  {
+   "alpha": -27.5,
+   "beta": 0
+  },
+  {
+   "alpha": -25,
+   "beta": -2.5
+  }
+ ],
+ "V": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "cases": 55,
+ "env": {
+  "SURF_LEVEL": 5,
+  "FIN_LEVEL": 7,
+  "BOX_LEVEL": 3,
+  "NP": 5
+ },
+ "status": "pending",
+ "assigned_to": null
+}

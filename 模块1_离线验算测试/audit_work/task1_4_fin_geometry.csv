@@ -1,0 +1,5 @@
+fin,source_tag,hinge_mid_x_B_m,hinge_mid_y_B_m,hinge_mid_z_B_m,quadrant_B,hinge_axis_x_B,hinge_axis_y_B,hinge_axis_z_B,positive_rotation_definition,delta_source
+fin1,24,-0.084316,0.02846,0.033424999999999996,right(+y)/down(+z),0.0,0.7071067811865474,0.7071067811865476,"right-hand around hinge_line A->B, as implemented by deflect_stl.py",DELTA_TABLE_V5
+fin2,26,-0.084316,0.02846,-0.033225000000000005,right(+y)/up(-z),0.0,0.7071067811865474,-0.7071067811865476,"right-hand around hinge_line A->B, as implemented by deflect_stl.py",DELTA_TABLE_V5
+fin3,28,-0.084316,-0.033525,-0.028560000000000002,left(-y)/up(-z),0.0,-0.7071067811865476,-0.7071067811865476,"right-hand around hinge_line A->B, as implemented by deflect_stl.py",DELTA_TABLE_V5
+fin4,30,-0.084316,-0.02886,0.033424999999999996,left(-y)/down(+z),0.0,-0.7071067811865476,0.7071067811865476,"right-hand around hinge_line A->B, as implemented by deflect_stl.py",DELTA_TABLE_V5

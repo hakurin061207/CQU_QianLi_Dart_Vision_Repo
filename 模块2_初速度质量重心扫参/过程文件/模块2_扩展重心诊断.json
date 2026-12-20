@@ -1,0 +1,459 @@
+{
+  "description": "Read-only expanded CG diagnostic using in-domain hit trajectories. It does not replace the official 37-45 mm sweep.",
+  "inputs": {
+    "unique_in_domain_hit_trajectories": 2170,
+    "selected_cg_mm": [
+      37,
+      32,
+      30,
+      27,
+      20
+    ],
+    "all_cg_checked_for_2p440_debug_candidate_mm": [
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "safe_height_range_m": [
+      0.85,
+      1.25
+    ],
+    "safe_trim_margin_deg": 0.5
+  },
+  "selected_results": {
+    "37": {
+      "x_com_mm": 37,
+      "envelopes_deg": {
+        "PURE_PITCH": {
+          "min": -10.649999999999725,
+          "max": 5.850000000000506
+        },
+        "MAX_PITCH": {
+          "min": -11.999999999999744,
+          "max": 9.350000000000563
+        }
+      },
+      "PURE_PITCH": {
+        "max": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 5.5,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.13066,
+          "z_at_D_m": 0.838785,
+          "V_at_D_mps": 14.671025,
+          "V_min_mps": 11.801024,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.3500000000005059
+        },
+        "safe": {
+          "V0_mps": 17.0,
+          "mass_g": 165.3,
+          "alpha_early_deg": 5.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.113789,
+          "z_at_D_m": 0.853281,
+          "V_at_D_mps": 14.716359,
+          "V_min_mps": 11.917386,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.649999999999725
+        }
+      },
+      "MAX_PITCH": {
+        "max": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 9.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.227684,
+          "z_at_D_m": 0.857473,
+          "V_at_D_mps": 14.469023,
+          "V_min_mps": 11.143082,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.35000000000056275
+        },
+        "safe": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 8.5,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.212929,
+          "z_at_D_m": 0.871381,
+          "V_at_D_mps": 14.487731,
+          "V_min_mps": 11.236428,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.8500000000005627
+        }
+      }
+    },
+    "32": {
+      "x_com_mm": 32,
+      "envelopes_deg": {
+        "PURE_PITCH": {
+          "min": -11.849999999999742,
+          "max": 9.950000000000571
+        },
+        "MAX_PITCH": {
+          "min": -13.299999999999763,
+          "max": 10.950000000000585
+        }
+      },
+      "PURE_PITCH": {
+        "max": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 9.5,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.242747,
+          "z_at_D_m": 0.837868,
+          "V_at_D_mps": 14.45389,
+          "V_min_mps": 11.050001,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.4500000000005713
+        },
+        "safe": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 9.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.227684,
+          "z_at_D_m": 0.857473,
+          "V_at_D_mps": 14.469023,
+          "V_min_mps": 11.143082,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 0.9500000000005713
+        }
+      },
+      "MAX_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 0.9500000000005855
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 183.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.263349,
+          "z_at_D_m": 0.863335,
+          "V_at_D_mps": 13.842399,
+          "V_min_mps": 10.800462,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 0.9500000000005855
+        }
+      }
+    },
+    "30": {
+      "x_com_mm": 30,
+      "envelopes_deg": {
+        "PURE_PITCH": {
+          "min": -12.44999999999975,
+          "max": 10.450000000000571
+        },
+        "MAX_PITCH": {
+          "min": -13.899999999999771,
+          "max": 11.50000000000059
+        }
+      },
+      "PURE_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 0.4500000000005713
+        },
+        "safe": {
+          "V0_mps": 17.0,
+          "mass_g": 163.3,
+          "alpha_early_deg": 9.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 1.1,
+          "T_plane_s": 2.227684,
+          "z_at_D_m": 0.857473,
+          "V_at_D_mps": 14.469023,
+          "V_min_mps": 11.143082,
+          "V_max_mps": 17.0,
+          "trim_margin_deg": 1.4500000000005713
+        }
+      },
+      "MAX_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 1.5000000000005898
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 183.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.263349,
+          "z_at_D_m": 0.863335,
+          "V_at_D_mps": 13.842399,
+          "V_min_mps": 10.800462,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 1.5000000000005898
+        }
+      }
+    },
+    "27": {
+      "x_com_mm": 27,
+      "envelopes_deg": {
+        "PURE_PITCH": {
+          "min": -13.449999999999765,
+          "max": 11.350000000000591
+        },
+        "MAX_PITCH": {
+          "min": -14.999999999999787,
+          "max": 12.4500000000006
+        }
+      },
+      "PURE_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 1.3500000000005912
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 183.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.263349,
+          "z_at_D_m": 0.863335,
+          "V_at_D_mps": 13.842399,
+          "V_min_mps": 10.800462,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 1.3500000000005912
+        }
+      },
+      "MAX_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 2.4500000000005997
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 183.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": -10.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.263349,
+          "z_at_D_m": 0.863335,
+          "V_at_D_mps": 13.842399,
+          "V_min_mps": 10.800462,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 2.4500000000005997
+        }
+      }
+    },
+    "20": {
+      "x_com_mm": 20,
+      "envelopes_deg": {
+        "PURE_PITCH": {
+          "min": -16.499999999999808,
+          "max": 14.30000000000063
+        },
+        "MAX_PITCH": {
+          "min": -18.14999999999983,
+          "max": 15.500000000000647
+        }
+      },
+      "PURE_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 168.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": 0.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.295238,
+          "z_at_D_m": 0.800056,
+          "V_at_D_mps": 13.717432,
+          "V_min_mps": 10.613715,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 4.3000000000006295
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 183.3,
+          "alpha_early_deg": 10.0,
+          "alpha_late_deg": -5.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.263335,
+          "z_at_D_m": 0.863774,
+          "V_at_D_mps": 13.838622,
+          "V_min_mps": 10.800462,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 4.3000000000006295
+        }
+      },
+      "MAX_PITCH": {
+        "max": {
+          "V0_mps": 16.0,
+          "mass_g": 198.3,
+          "alpha_early_deg": 15.0,
+          "alpha_late_deg": 10.0,
+          "t_switch_s": 2.2,
+          "T_plane_s": 2.396642,
+          "z_at_D_m": 0.809424,
+          "V_at_D_mps": 13.334598,
+          "V_min_mps": 10.026299,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 0.5000000000006466
+        },
+        "safe": {
+          "V0_mps": 16.0,
+          "mass_g": 203.3,
+          "alpha_early_deg": 15.0,
+          "alpha_late_deg": 15.0,
+          "t_switch_s": 0.3,
+          "T_plane_s": 2.383564,
+          "z_at_D_m": 0.855518,
+          "V_at_D_mps": 13.294979,
+          "V_min_mps": 10.095013,
+          "V_max_mps": 16.0,
+          "trim_margin_deg": 0.5000000000006466
+        }
+      }
+    }
+  },
+  "debug_2p440_candidate": {
+    "trajectory": {
+      "V0_mps": 17.0,
+      "mass_g": 193.3,
+      "alpha_early_deg": 15.0,
+      "alpha_late_deg": -30.0,
+      "t_switch_s": 1.6,
+      "T_plane_s": 2.4401050891563485,
+      "z_at_D_m": 1.0055410190768606,
+      "V_at_D_mps": 12.783991130785477,
+      "V_min_mps": 10.178811320386531,
+      "z_max_m": 7.329478069864201,
+      "used_out_of_range_data": false
+    },
+    "required_alpha_range_deg": [
+      -30.0,
+      15.0
+    ],
+    "pure_pitch_feasible_cg_mm": [],
+    "max_pitch_feasible_cg_mm": []
+  }
+}

@@ -1,0 +1,187 @@
+LD_LIBRARY_PATH added:
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/3rd/curl/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/3rd/libwebsockets/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/3rd/opencv/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/3rd/openssl/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/3rd/zlib/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/cvi_mpi/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/cvi_mpi/lib/3rd:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/cvi_rtsp/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/tpu/lib:\
+/mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/sample/utils/lib
+
+[1/3] Face detection smoke test
+Running with:
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:SCRFD_DET_FACE
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/sophpi/cvi_rtsp/cvi_models/scrfd_det_face_432_768_INT8_cv181x.cvimodel
+  Model path:      /mnt/nfs_hakurin_ubuntu/sophpi/cvi_rtsp/cvi_models/scrfd_det_face_432_768_INT8_cv181x.cvimodel
+  Input image:     /mnt/nfs_hakurin_ubuntu/sophpi/install/soc_sg2002_wevb_riscv64_sd/tpu_musl_riscv64/cvitek_tpu_sdk/samples/samples_extra/data/obama1.jpg
+  Output image:    /root/tdl_board_test/output/face_detection.jpg
+boxes=[[x1:205.861099, y1:130.840271, x2:395.027771, y2:405.131958], score:0.722656, ]
+
+[2/3] YOLOv8 human-keypoint smoke test
+Running with:
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:KEYPOINT_YOLOV8POSE_PERSON17
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/sophpi/ipcamera/resource/ai_models/181x/keypoint_yolov8pose_person17_384_640_INT8_cv181x.cvimodel
+  Model path:    /mnt/nfs_hakurin_ubuntu/sophpi/ipcamera/resource/ai_models/181x/keypoint_yolov8pose_person17_384_640_INT8_cv181x.cvimodel
+  Input image:   /mnt/nfs_hakurin_ubuntu/sophpi/install/soc_sg2002_wevb_riscv64_sd/tpu_musl_riscv64/cvitek_tpu_sdk/samples/samples_extra/data/pose_demo_2.jpg
+  Output image:  /root/tdl_board_test/output/pose_keypoints.jpg
+obj_meta_index : 0, class_id : 0, score : 0.934758, bbox : [464.764557 555.726746 81.910789 302.713104]
+pose : 0: 504.921814 111.407974 0.992404
+pose : 1: 504.921814 106.486191 0.971905
+pose : 2: 495.078247 111.407974 0.985344
+pose : 3: 514.765381 111.407974 0.765168
+pose : 4: 485.234711 111.407974 0.913919
+pose : 5: 519.687195 136.016861 0.994737
+pose : 6: 475.391144 140.938660 0.996355
+pose : 7: 529.530701 170.469330 0.978938
+pose : 8: 475.391144 175.391113 0.989050
+pose : 9: 519.687195 185.234665 0.969818
+pose : 10: 500.000031 190.156448 0.984238
+pose : 11: 519.687195 190.156448 0.996077
+pose : 12: 490.156464 195.078232 0.996854
+pose : 13: 539.374268 209.843567 0.991827
+pose : 14: 495.078247 209.843567 0.993904
+pose : 15: 539.374268 278.748505 0.971905
+pose : 16: 490.156464 278.748505 0.977361
+obj_meta_index : 1, class_id : 0, score : 0.911283, bbox : [353.424591 428.870239 95.489784 302.679291]
+pose : 0: 370.469330 131.095093 0.971905
+pose : 1: 375.391113 126.173309 0.965183
+pose : 2: 370.469330 126.173309 0.845275
+pose : 3: 390.156464 126.173309 0.929820
+pose : 4: 370.469330 126.173309 0.408750
+pose : 5: 409.843597 150.782211 0.996854
+pose : 6: 365.547546 150.782211 0.978938
+pose : 7: 419.687134 180.312897 0.993904
+pose : 8: 360.625793 185.234665 0.934488
+pose : 9: 400.000031 204.921799 0.989050
+pose : 10: 380.312897 195.078232 0.929820
+pose : 11: 404.921814 204.921799 0.996614
+pose : 12: 375.391113 209.843567 0.991827
+pose : 13: 409.843597 224.608917 0.991206
+pose : 14: 380.312897 224.608917 0.980407
+pose : 15: 400.000031 283.670258 0.959865
+pose : 16: 375.391113 283.670258 0.934488
+obj_meta_index : 2, class_id : 0, score : 0.911283, bbox : [201.630188 344.997375 106.976433 303.520935]
+pose : 0: 271.588470 142.057770 0.987330
+pose : 1: 276.510254 137.135986 0.959865
+pose : 2: 266.666687 137.135986 0.965183
+pose : 3: 286.353790 137.135986 0.814048
+pose : 4: 261.744904 137.135986 0.835372
+pose : 5: 296.197357 151.901337 0.996614
+pose : 6: 251.901352 151.901337 0.996355
+pose : 7: 315.884491 166.666672 0.987330
+pose : 8: 227.292435 161.744888 0.988221
+pose : 9: 335.571594 161.744888 0.977361
+pose : 10: 207.605316 156.823120 0.980407
+pose : 11: 286.353790 206.040924 0.998379
+pose : 12: 261.744904 206.040924 0.998379
+pose : 13: 286.353790 235.571594 0.996077
+pose : 14: 266.666687 230.649811 0.996614
+pose : 15: 286.353790 284.789398 0.984238
+pose : 16: 271.588470 279.867615 0.985344
+obj_meta_index : 3, class_id : 0, score : 0.899840, bbox : [138.877411 217.728287 116.664375 299.051666]
+pose : 0: 179.256454 141.244568 0.982641
+pose : 1: 185.371765 137.167679 0.982641
+pose : 2: 175.179596 137.167679 0.955112
+pose : 3: 195.563965 141.244568 0.910830
+pose : 4: 169.064285 141.244568 0.662104
+pose : 5: 207.794556 167.744232 0.989914
+pose : 6: 160.910553 167.744232 0.987155
+pose : 7: 211.871445 200.359192 0.966542
+pose : 8: 150.718369 198.320755 0.928802
+pose : 9: 195.563965 214.628250 0.943376
+pose : 10: 160.910553 214.628250 0.900385
+pose : 11: 197.602386 222.781982 0.984608
+pose : 12: 167.025864 222.781982 0.981566
+pose : 13: 179.256454 241.127899 0.966542
+pose : 14: 148.679932 239.089478 0.952416
+pose : 15: 179.256454 283.935059 0.905737
+pose : 16: 158.872116 281.896606 0.882679
+obj_meta_index : 4, class_id : 0, score : 0.880443, bbox : [46.418083 124.284508 132.555313 299.299500]
+pose : 0: 81.432007 158.387527 0.986373
+pose : 1: 86.353783 158.387527 0.978938
+pose : 2: 81.432007 158.387527 0.953774
+pose : 3: 96.197342 163.309296 0.907931
+pose : 4: 71.588440 163.309296 0.692555
+pose : 5: 110.962677 187.918198 0.992404
+pose : 6: 66.666664 187.918198 0.981776
+pose : 7: 120.806252 217.448883 0.978938
+pose : 8: 61.744884 212.527100 0.924847
+pose : 9: 101.119118 217.448883 0.969818
+pose : 10: 71.588440 212.527100 0.919552
+pose : 11: 101.119118 232.214218 0.975668
+pose : 12: 71.588440 232.214218 0.962615
+pose : 13: 76.510223 237.136002 0.946811
+pose : 14: 56.823109 237.136002 0.919552
+pose : 15: 86.353783 281.432007 0.863618
+pose : 16: 71.588440 281.432007 0.824966
+
+[3/3] Hand detection, keypoints and gesture
+[tdl_model_factory.cpp:80] [I] input model config file is empty, load model config from /mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/configs/model/model_factory.json
+[tdl_model_factory.cpp:104] [I] load model config from /mnt/nfs_hakurin_ubuntu/sophpi/tdl_sdk/install/CV181X.release/configs/model/model_factory.json done,model size:78
+[tdl_model_factory.cpp:226] [I] setModelDir success,model_dir:/mnt/nfs_hakurin_ubuntu/tdl_models
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:YOLOV8N_DET_HAND
+[tdl_model_factory_internal.cpp:379] [I] createObjectDetectionModel success,model type:2,category:0
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/tdl_models/cv181x/yolov8n_det_hand_384_640_INT8_cv181x.cvimodel
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:KEYPOINT_HAND
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/tdl_models/cv181x/keypoint_hand_128_128_INT8_cv181x.cvimodel
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:CLS_KEYPOINT_HAND_GESTURE
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/tdl_models/cv181x/cls_keypoint_hand_gesture_1_42_INT8_cv181x.cvimodel
+0: 176.812500 279.687500
+1: 188.343750 236.335938
+2: 176.812500 198.578125
+3: 147.023438 187.390625
+4: 116.753906 187.390625
+5: 152.789062 153.128906
+6: 147.023438 97.890625
+7: 142.218750 66.425781
+8: 140.296875 40.379883
+9: 128.765625 169.910156
+10: 91.289062 130.054688
+11: 67.265625 103.484375
+12: 45.644531 86.703125
+13: 110.988281 195.781250
+14: 83.121094 169.910156
+15: 102.820312 179.000000
+16: 119.156250 192.984375
+17: 100.898438 225.148438
+18: 81.199219 204.171875
+19: 97.054688 204.171875
+20: 112.910156 211.164062
+hand[0]: label: 8, score: 1.00
+Running with:
+[tdl_model_factory_internal.cpp:47] [I] getModelInstance model_type:KEYPOINT_HAND
+[tdl_model_factory.cpp:416] [I] model_path: /mnt/nfs_hakurin_ubuntu/tdl_models/cv181x/keypoint_hand_128_128_INT8_cv181x.cvimodel
+  Model path:    /mnt/nfs_hakurin_ubuntu/tdl_models/cv181x/keypoint_hand_128_128_INT8_cv181x.cvimodel
+  Input image:   /root/tdl_board_test/output/cpp_hand/hand_crop_0.jpg
+  Output image:  /root/tdl_board_test/output/hand_keypoints_c.jpg
+obj_meta id : 0, [x, y, score] : 176.812500, 279.687500
+obj_meta id : 1, [x, y, score] : 188.343750, 239.132812
+obj_meta id : 2, [x, y, score] : 176.812500, 198.578125
+obj_meta id : 3, [x, y, score] : 147.023438, 187.390625
+obj_meta id : 4, [x, y, score] : 119.156250, 187.390625
+obj_meta id : 5, [x, y, score] : 154.710938, 153.128906
+obj_meta id : 6, [x, y, score] : 147.023438, 100.687500
+obj_meta id : 7, [x, y, score] : 145.101562, 66.425781
+obj_meta id : 8, [x, y, score] : 140.296875, 40.379883
+obj_meta id : 9, [x, y, score] : 128.765625, 169.910156
+obj_meta id : 10, [x, y, score] : 93.210938, 130.054688
+obj_meta id : 11, [x, y, score] : 67.265625, 103.484375
+obj_meta id : 12, [x, y, score] : 45.644531, 86.703125
+obj_meta id : 13, [x, y, score] : 112.910156, 195.781250
+obj_meta id : 14, [x, y, score] : 81.199219, 167.113281
+obj_meta id : 15, [x, y, score] : 100.898438, 179.000000
+obj_meta id : 16, [x, y, score] : 119.156250, 192.984375
+obj_meta id : 17, [x, y, score] : 102.820312, 225.148438
+obj_meta id : 18, [x, y, score] : 83.121094, 204.171875
+obj_meta id : 19, [x, y, score] : 97.054688, 204.171875
+obj_meta id : 20, [x, y, score] : 112.910156, 211.164062
+
+Generated images:
+-rw-r--r--    1 root     root         65413 Jan  1 02:29 /root/tdl_board_test/output/face_detection.jpg
+-rw-r--r--    1 root     root        173964 Jan  1 02:29 /root/tdl_board_test/output/pose_keypoints.jpg
+-rw-r--r--    1 root     root         18018 Jan  1 02:29 /root/tdl_board_test/output/cpp_hand/hand_crop_0.jpg
+-rw-r--r--    1 root     root         19266 Jan  1 02:29 /root/tdl_board_test/output/cpp_hand/hand_keypoints_0_label_8.jpg
+-rw-r--r--    1 root     root         21317 Jan  1 02:29 /root/tdl_board_test/output/hand_keypoints_c.jpg

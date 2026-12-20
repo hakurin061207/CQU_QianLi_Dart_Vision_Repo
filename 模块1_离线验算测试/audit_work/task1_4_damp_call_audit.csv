@@ -1,0 +1,18 @@
+file,line,classification,code
+guidance_sim/aero/delta_lookup.py,14,docstring example only,"F0, M0 = lookup_aero(V, alpha, beta, 0, 0, 0)  # δ=0 基座"
+guidance_sim/aero/extract_damp.py,20,docstring reference only,供 lookup_aero.aero_forces(damp=None) 热加载。
+guidance_sim/aero/lookup_aero.py,203,internal load_damp when damp is None,damp = load_damp()          # damp_defaults.json 默认值; 缺文件 -> None = 无阻尼
+guidance_sim/aero/lookup_aero.py,273,lookup_aero wrapper: omega_B=None; no damp,"return t.aero_forces(V_B, None, de, da, dr)"
+guidance_sim/aero/lookup_aero.py,320,self-test: omega_B=None; no damp,"F, M = t.aero_forces(np.array([25.0 * np.cos(np.radians(5)), 0, 25.0 * np.sin(np.radians(5))]))"
+guidance_sim/aero/lookup_aero.py,329,self-test: omega_B=None; no damp,"F, M = t.aero_forces(np.array([25.0, 0, 0]), None, de=10.0)"
+guidance_sim/aero/lookup_aero.py,350,self-test: omega_B=None; no damp,"F2, M2 = t2.aero_forces(np.array([25.0, 0, 0]), None, de=10.0)"
+guidance_sim/aero/lookup_aero.py,359,self-test: explicit damp={}; no damp,"M_plain = t.aero_forces(V7, om, damp={})[1]              # 基线 = 显式无阻尼"
+guidance_sim/aero/lookup_aero.py,360,self-test: omega_B set and damp=None; loads VOID Cmq/Cnr,"M_none = t.aero_forces(V7, om, damp=None)[1]             # None -> 默认值 (JSON 存在时)"
+guidance_sim/aero/lookup_aero.py,361,self-test: direct load_damp; loads VOID Cmq/Cnr,dflt = load_damp()                                       # aero/ 下真实 damp_defaults.json
+guidance_sim/aero/lookup_aero.py,364,self-test: passes dict loaded from load_damp (VOID values possible),"M_man = t.aero_forces(V7, om, damp=dict(dflt))[1]    # 手动传同值"
+guidance_sim/aero/lookup_aero.py,374,self-test: omega_B=None; no damp,"assert np.allclose(t.aero_forces(V7, None)[1], t.aero_forces(V7, None, damp=None)[1])"
+guidance_sim/aero/test_wind_axis_parity.py,71,direct aero_forces without omega_B; no damp,"F_cons, M_cons = table.aero_forces(V_B)"
+guidance_sim/aero/placeholder.py,56,placeholder wrapper,"def lookup_aero(V, alpha, beta, de, da, dr):"
+openfoam/airframe-sweep/test_lookup_integration.py,56,lookup_aero wrapper; no damp,"F, M = la.lookup_aero(v_lo, -15.0, -15.0, 0.0, 0.0, 0.0, table=t)"
+openfoam/airframe-sweep/test_lookup_integration.py,66,lookup_aero wrapper; no damp,"F2, M2 = la.lookup_aero(22.0, 99.0, 0, 0, 0, 0, table=t)"
+openfoam/airframe-sweep/test_lookup_integration.py,77,lookup_aero wrapper; no damp,"F3, M3 = la.lookup_aero(20.0, 0.0, 0.0, 0.0, 0.0, 0.0, table=la.load_table(T1))"

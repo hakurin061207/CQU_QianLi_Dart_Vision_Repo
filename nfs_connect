@@ -1,0 +1,1 @@
+mount -t nfs -o nolock,vers=3 10.73.34.100:/home/hakurin/dart_licheerv_nano /mnt/nfs_hakurin_ubuntu/

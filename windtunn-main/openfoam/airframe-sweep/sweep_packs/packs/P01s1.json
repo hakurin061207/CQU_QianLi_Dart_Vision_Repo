@@ -1,0 +1,35 @@
+{
+ "pack_id": "P01s1",
+ "parent": "P01",
+ "priority": 0,
+ "groups": [
+  {
+   "alpha": 0,
+   "beta": 0
+  },
+  {
+   "alpha": 0,
+   "beta": -5
+  }
+ ],
+ "V": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "cases": 22,
+ "env": {
+  "SURF_LEVEL": 5,
+  "FIN_LEVEL": 7,
+  "BOX_LEVEL": 3,
+  "NP": 5
+ }
+}

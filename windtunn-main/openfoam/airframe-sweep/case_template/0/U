@@ -1,0 +1,33 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class volVectorField;
+    object U;
+}
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (__UINF__);
+
+boundaryField
+{
+    inlet
+    {
+        type            fixedValue;
+        value           uniform (__UINF__);
+    }
+    outlet
+    {
+        type            inletOutlet;
+        inletValue      uniform (__UINF__);
+        value           uniform (__UINF__);
+    }
+    side
+    {
+        type            inletOutlet;
+        inletValue      uniform (__UINF__);
+        value           uniform (__UINF__);
+    }
+__SURFACES_U__
+}

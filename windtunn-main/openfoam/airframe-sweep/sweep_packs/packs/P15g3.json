@@ -1,0 +1,43 @@
+{
+ "pack_id": "P15",
+ "priority": 30.0,
+ "groups": [
+  {
+   "alpha": -30,
+   "beta": -2.5
+  },
+  {
+   "alpha": -30,
+   "beta": 2.5
+  }
+ ],
+ "V": [
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "cases": 22,
+ "env": {
+  "SURF_LEVEL": 5,
+  "FIN_LEVEL": 7,
+  "BOX_LEVEL": 3,
+  "NP": 5
+ },
+ "status": "pending",
+ "assigned_to": null,
+ "shard_of": "P15",
+ "shard_file": "P15g3",
+ "group_range": [
+  3,
+  5
+ ],
+ "note": "尾单执行分片 (2026-12-05 速率再平衡): 沿用母包 pack_id 共用母包工作目录, 仅跑 group_range 内的组; 母包 packs/<pack_id>.json 仍是完整定义, 分片用完即弃, 不进 index.json"
+}
